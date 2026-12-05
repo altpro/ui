@@ -1,6 +1,15 @@
 # Changelog
 
-Apps pin `altpro/ui:^0.6` (npm `github:altpro/ui#v0.6.6`). On 0.x a breaking change bumps the minor version (0.6 to 0.7), which `^0.6` already stops at, so apps take it only when someone raises the constraint. Each release lists its breaking changes first, under **Breaking**, with what to change in the app.
+Apps pin `altpro/ui:^0.6` (npm `github:altpro/ui#v0.6.7`). On 0.x a breaking change bumps the minor version (0.6 to 0.7), which `^0.6` already stops at, so apps take it only when someone raises the constraint. Each release lists its breaking changes first, under **Breaking**, with what to change in the app.
+
+## 0.6.7 (5 December 2026)
+
+- `FileInput`: choosing or dropping a file after the server refused one replaces the refused file, which used to stay in the list and be sent and refused again until it was removed by hand. A file leaves the list this way only if it has an error of its own (`photos.1`); the others stay, and a field error (`photos`) moves nothing.
+- `.breadcrumb`: a current page too long for the row ends in an ellipsis, down to 6rem, before the row scrolls. It ran off the end of the row, clipped, on a phone and under a long record name. The `h1` under it gives the words in full. The current page is now `display: block`, as an ellipsis needs a block.
+
+### Breaking
+
+- None.
 
 ## 0.6.6 (23 November 2026)
 
