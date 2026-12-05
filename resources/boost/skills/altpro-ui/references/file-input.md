@@ -30,7 +30,7 @@ const upload = () => form.post(`/products/${props.product.id}/photos`, { onSucce
 
 | Prop | |
 |------|-|
-| `v-model` | The chosen `File`, or an array of them with `multiple`. With `multiple`, choosing or dropping more adds to the list; without, a new file replaces the old one. |
+| `v-model` | The chosen `File`, or an array of them with `multiple`. With `multiple`, choosing or dropping more adds to the list; without, a new file replaces the old one. Either way, a file with an error of its own (`photos.1`) leaves the list when another is chosen, as the server would refuse it again. |
 | `accept` `multiple` `disabled` | As on the native input. `accept` also filters dropped files; refused ones are named in an alert and left out. |
 | `errors` | A string or array for the whole field, or Laravel's errors object: `photos` shows under the zone, `photos.1` on the second file. A file's errors stay with it when another file is removed. |
 | `progress` | Array of 0 to 100 by position in v-model; `null` (or a short array) shows no bar for that file. Draws a `.progress sm`. |

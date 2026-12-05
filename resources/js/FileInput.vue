@@ -2,7 +2,8 @@
   <FileInput v-model="form.photos" name="photos" accept="image/*" multiple :errors="form.errors" :progress="progress" />
   A drop zone round a native file input, and the list of chosen files with previews and remove buttons.
   It never uploads: v-model is the File (an array of them when `multiple`), and the app sends them.
-  Choosing or dropping more adds to the list when `multiple`, and replaces the file when not.
+  Choosing or dropping more adds to the list when `multiple`, and replaces the file when not. Either way it replaces
+  any file that carries an error of its own, as the server would refuse it again.
   The native input is kept holding the same files, so a plain form post, `required` and Inertia's <Form> see them,
   and it fires `change` after a drop, a remove or a pick added to the list.
   `accept` filters dropped files as the picker does; the rest are named in an error and left out.
@@ -49,7 +50,8 @@ const add = (list) => {
   list = [...list];
   rejected.value = list.filter((f) => !accepts(f)).map((f) => f.name);
   const ok = list.filter(accepts);
-  if (ok.length) set(props.multiple ? [...files.value, ...ok] : ok);
+  // a file the server refused never passes as it is, so the reader's next choice replaces it
+  if (ok.length) set(props.multiple ? [...files.value.filter((f) => !fileErrors.value.get(f)?.length), ...ok] : ok);
   else write(files.value, true); // the picker replaced the input's files with nothing usable
 };
 const drop = (e) => {

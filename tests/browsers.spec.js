@@ -978,6 +978,24 @@ test("file input: choose, list, remove, drop, reset, and accept filters dropped 
   expect(warnings).toEqual([]);
 });
 
+// A file the server refused never passes as it is, so the reader's next pick is taken as its replacement. Kept, it was
+// sent again with the new one and refused again, until it was removed by hand.
+test("file input: a pick after a refusal replaces the refused file", async ({ page }) => {
+  await page.goto("/file.html");
+  const zone = page.locator("#vue-demo .dropzone").first(), input = page.locator("#photos"), output = page.locator("#vue-demo output").first();
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
+  const file = (name) => ({ name, mimeType: "image/png", buffer: png });
+  await input.setInputFiles([file("a.png"), file("b.png")]);
+  // the demo's upload refuses the second file, as a 422 with photos.1 would
+  await page.locator("#vue-demo").getByRole("button", { name: "Upload" }).click();
+  await expect(zone.locator("li").nth(1).locator(".error")).toHaveText("The photo may not be larger than 5 MB.");
+
+  await input.setInputFiles([file("c.png")]);
+  await expect(output).toHaveText("v-model: [a.png, c.png]");
+  await expect(zone.locator("li .error")).toHaveCount(0);
+  expect(await input.evaluate((el) => [...el.files].map((f) => f.name))).toEqual(["a.png", "c.png"]);
+});
+
 // the reset handler runs a task later, by which time the reset may have unmounted the component
 test("file input: a reset that unmounts it throws nothing", async ({ page }) => {
   await page.goto("/file.html");
