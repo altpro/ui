@@ -1758,6 +1758,22 @@ test("several lists: another list's partial reload does not dim a list held in t
   await expect(browser.locator("> ul")).not.toHaveAttribute("aria-busy", "true");
 });
 
+// The current page is the h1's words, which the h1 under it gives in full, so on a narrow page it ends in an ellipsis
+// rather than running off the end of a row that scrolls.
+test("breadcrumb: a long current page ends in an ellipsis on a phone, and keeps its chevron", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 700 });
+  await page.goto("/breadcrumb.html");
+  const nav = page.locator(".card nav.breadcrumb");
+  const current = nav.locator("[aria-current=page]");
+  await expect(current).toHaveText("Arc studio floor lamp in brushed brass, with a dimmer");
+  const box = await current.evaluate((el) => {
+    const r = el.getBoundingClientRect(), n = el.parentElement.getBoundingClientRect(), chevron = getComputedStyle(el, "::before");
+    return { cut: el.scrollWidth > el.clientWidth, ellipsis: getComputedStyle(el).textOverflow, inside: r.right <= n.right + 0.5, scrolls: el.parentElement.scrollWidth > el.parentElement.clientWidth, chevron: parseFloat(chevron.left) >= 0 && parseFloat(chevron.left) < r.width };
+  });
+  expect(box).toEqual({ cut: true, ellipsis: "ellipsis", inside: true, scrolls: false, chevron: true });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 // a file input's button and file name give it a wide intrinsic size; it must still shrink to a phone's column (WCAG 1.4.10)
 for (const width of [320, 360]) test(`a file input fits a ${width}px phone`, async ({ page }) => {
   await page.setViewportSize({ width, height: 700 });

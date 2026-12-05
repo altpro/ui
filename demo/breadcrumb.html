@@ -81,7 +81,7 @@
       <a href="#">Another long section name</a>
       <span aria-current="page">The current page, also long</span>
     </nav>
-    <p class="text-sm muted">An icon-only link needs an <code>aria-label</code>. An <code>&lt;ol&gt;</code> of <code>&lt;li&gt;</code> renders the same as bare children. A path wider than its container scrolls sideways rather than wrapping.</p>
+    <p class="text-sm muted">An icon-only link needs an <code>aria-label</code>. An <code>&lt;ol&gt;</code> of <code>&lt;li&gt;</code> renders the same as bare children. A path wider than its container scrolls sideways rather than wrapping, once the current page has given way to an ellipsis (below).</p>
   </section>
 
   <section class="space-y-3">
@@ -98,9 +98,9 @@
     <div class="card flex-col gap-1">
       <nav class="breadcrumb min-w-0" aria-label="Breadcrumb">
         <a href="#">Products</a>
-        <span aria-current="page">Arc studio</span>
+        <span aria-current="page">Arc studio floor lamp in brushed brass, with a dimmer</span>
       </nav>
-      <p class="text-2xl font-semibold tracking-tight">Arc studio</p>
+      <p class="text-2xl font-semibold tracking-tight wrap-anywhere">Arc studio floor lamp in brushed brass, with a dimmer</p>
     </div>
 <pre>&lt;PageBreadcrumb :items="[{ label: 'Products', href: listHref }, { label: product.name }]" /&gt;</pre>
   </section>

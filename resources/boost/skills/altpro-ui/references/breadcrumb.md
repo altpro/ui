@@ -18,7 +18,7 @@ The path to the current page. Put it on a `<nav>` with `aria-label="Breadcrumb"`
 | `<ol>` `<li>` | Optional list markup, flattened away. Renders the same as bare children. |
 
 - An icon-only link (a house for home) needs `aria-label`. Icons are `size-4`.
-- One row. A path wider than its container scrolls sideways; it never wraps.
+- One row. A current page too long for the row ends in an ellipsis, down to 6rem, as the `h1` under it gives its words in full. Only a path that is still too wide scrolls sideways; it never wraps.
 - Text is `text-sm`; each link is at least 24px tall.
 
 Custom properties: `--breadcrumb-fg --breadcrumb-active-fg --breadcrumb-gap --breadcrumb-text`.

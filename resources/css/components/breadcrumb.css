@@ -5,7 +5,8 @@
      <span aria-current="page">Breadcrumb</span>
    </nav>
    Items are styled by element: links, a span or button, and the one with
-   aria-current="page" in full-strength text. An <ol>/<li> wrapper is
+   aria-current="page" in full-strength text, ending in an ellipsis when
+   the row is too narrow for it. An <ol>/<li> wrapper is
    flattened away, so either markup works. The chevron between items is
    drawn in CSS. A <button> is a link-coloured trigger for a .dropdown of
    collapsed levels. Layered so Tailwind utilities win. */
@@ -73,6 +74,25 @@
     }
     :is(&, & li) > [aria-current] {
       color: var(--breadcrumb-active-fg);
+      /* the current page repeats the h1 under it, so it gives way first: it ends in an ellipsis down to 6rem, and
+         only then does the row scroll. An ellipsis needs a block, centred here by its line height. */
+      display: block;
+      flex: 0 1 auto;
+      min-width: 6rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.5rem;
+    }
+    /* overflow: hidden would clip a chevron outside the box, so this one sits in room the item takes from the gap */
+    & > [aria-current]:not(:first-child),
+    & li:not(:first-child) > [aria-current] {
+      --breadcrumb-chevron-room: calc(var(--breadcrumb-gap) + 0.5em);
+      margin-inline-start: calc(-1 * var(--breadcrumb-chevron-room));
+      padding-inline-start: var(--breadcrumb-chevron-room);
+      &::before {
+        inset-inline-end: auto;
+        inset-inline-start: 0.1em;
+      }
     }
 
     /* chevron in the gap before every item after the first. Positioned
