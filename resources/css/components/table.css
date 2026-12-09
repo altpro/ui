@@ -81,6 +81,9 @@
     &.striped tbody tr:nth-child(even):not([aria-selected="true"]) > :is(th, td) {
       background: var(--table-stripe);
     }
+    &.hover tbody tr > :is(th, td) {
+      transition: background-color var(--duration-fast);
+    }
     &.hover tbody tr:hover:not([aria-selected="true"], :has(> :first-child input:checked)) > :is(th, td) {
       background: var(--table-hover);
     }

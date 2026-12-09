@@ -14,13 +14,24 @@
 <header></header>
 <main>
   <section class="space-y-2">
-    <h1 class="text-3xl font-semibold tracking-tight">Theme</h1>
-    <p class="muted">Tokens are Tailwind <code>@theme</code> variables using <code>light-dark()</code>. Override any of them in your app's <code>@theme</code> block.</p>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h1 class="text-3xl font-semibold tracking-tight">Theme</h1>
+      <button class="btn outlined sm" command="show-modal" commandfor="theme">Open theme drawer</button>
+    </div>
+    <p class="max-w-2xl muted">Tokens are Tailwind <code>@theme</code> variables built with <code>light-dark()</code>. Every foreground/background pairing meets WCAG 2.2 AA contrast in both schemes.</p>
   </section>
 
-  <section class="space-y-3">
-    <h2 class="text-xl font-semibold">Colour tokens</h2>
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold">Surface &amp; semantic tokens</h2>
     <div id="swatches" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="space-y-1">
+      <h2 class="text-xl font-semibold">Hue ramp</h2>
+      <p class="text-sm muted">17 perceptually balanced OKLCH hues used by <code>.avatar</code> and <code>.badge</code>, tuned as soft tints in light and rich shades in dark.</p>
+    </div>
+    <div id="hues" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-6"></div>
   </section>
 
   <section class="space-y-3">
@@ -46,10 +57,24 @@
 
   <section class="space-y-3">
     <h2 class="text-xl font-semibold">Radius</h2>
-    <p class="text-sm muted">One knob, <code>--radius</code> on <code>:root</code>. Use the theme drawer in the header, or set it in your app:</p>
-<pre>:root { --radius: 9999px; }   /* pill */
-:root { --radius: 0; }        /* square */
-.btn  { --btn-radius: 0; }    /* square buttons only */</pre>
+    <p class="text-sm muted">One knob, <code>--radius</code> on <code>:root</code>, plus optional <code>--button-radius</code> for buttons alone.</p>
+    <div class="grid gap-3 sm:grid-cols-3">
+      <div class="card" style="--radius: 0">
+        <p class="text-xs font-medium muted">Square (0)</p>
+        <div class="flex flex-wrap gap-2"><button class="btn primary sm">Save</button><input class="input sm w-28" value="Input" aria-label="Square radius preview"></div>
+      </div>
+      <div class="card" style="--radius: 0.5rem">
+        <p class="text-xs font-medium muted">Default (0.5rem)</p>
+        <div class="flex flex-wrap gap-2"><button class="btn primary sm">Save</button><input class="input sm w-28" value="Input" aria-label="Default radius preview"></div>
+      </div>
+      <div class="card" style="--radius: 9999px">
+        <p class="text-xs font-medium muted">Pill (9999px)</p>
+        <div class="flex flex-wrap gap-2"><button class="btn primary sm">Save</button><input class="input sm w-28" value="Input" aria-label="Pill radius preview"></div>
+      </div>
+    </div>
+<pre>:root { --radius: 9999px; }        /* pill everywhere */
+:root { --radius: 0; }             /* square everywhere */
+:root { --button-radius: 9999px; } /* pill buttons only */</pre>
   </section>
 </main>
 </div>
@@ -58,9 +83,16 @@
 import { tokens as groups } from "./demo.js";
 const tokens = [...groups.Base, ...groups.Intent];
 document.getElementById("swatches").innerHTML = tokens.map(t => `
-  <div class="flex items-center gap-3 text-sm">
-    <span class="size-10 shrink-0 rounded-[var(--radius)] border border-border" style="background: var(--color-${t})"></span>
-    <code>--color-${t}</code>
+  <div class="flex items-center gap-3 rounded-[min(var(--radius),0.625rem)] border border-border bg-card p-2.5 text-sm shadow-xs">
+    <span class="size-9 shrink-0 rounded-[min(var(--radius),0.45rem)] border border-border" style="background: var(--color-${t})"></span>
+    <code class="truncate">--color-${t}</code>
+  </div>`).join("");
+
+const hues = ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose"];
+document.getElementById("hues").innerHTML = hues.map(h => `
+  <div class="flex items-center gap-2 rounded-[min(var(--radius),0.5rem)] border border-border bg-card p-2">
+    <span class="avatar xs ${h}" aria-hidden="true">${h[0].toUpperCase()}</span>
+    <span class="text-xs font-medium capitalize">${h}</span>
   </div>`).join("");
 </script>
 </body>

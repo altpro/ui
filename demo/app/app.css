@@ -66,8 +66,38 @@
   .demo-thumb.sm { width: 32px; height: 32px; border-radius: min(var(--radius), 8px); }
   .demo-icon { display: inline-flex; flex: none; align-items: center; vertical-align: middle; }
   .demo-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-gap); }
-  .demo-stat { gap: 6px; }
-  .demo-stat-value { font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .demo-stat {
+    gap: 8px;
+    transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+    > p:first-child { font-weight: 500; }
+    @media (hover: hover) {
+      &:hover { border-color: color-mix(in oklab, var(--color-primary) 26%, var(--color-border)); }
+    }
+  }
+  .demo-stat-value { font-size: 1.875rem; line-height: 1.15; font-weight: 650; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  .demo-stat-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-variant-numeric: tabular-nums;
+    &.up {
+      background: color-mix(in oklab, var(--color-success) 12%, var(--color-card));
+      color: color-mix(in oklab, var(--color-success), var(--color-foreground) 25%);
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-success) 20%, transparent);
+    }
+    &.down {
+      background: color-mix(in oklab, var(--color-danger) 12%, var(--color-card));
+      color: color-mix(in oklab, var(--color-danger), var(--color-foreground) 25%);
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-danger) 20%, transparent);
+    }
+    &.flat {
+      background: var(--color-muted);
+      color: var(--color-muted-foreground);
+    }
+  }
   /* every card footer: a rule and one line, at the foot of the card */
   .demo-card-footer { margin-top: auto; border-top: 1px solid var(--color-border); padding-top: 12px; font-size: .875rem; color: var(--color-muted-foreground); }
   .demo-card-footer-split { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
@@ -79,7 +109,8 @@
   /* a refusal moves nothing: the message sits in the gap under the controls */
   .demo-period-error { position: absolute; top: 100%; left: 0; white-space: nowrap; }
   .demo-category-list { display: flex; flex-direction: column; gap: 14px; .field { gap: 6px; } }
-  .demo-share { display: inline-block; min-width: 2.75em; text-align: right; font-weight: 500; }
+  .demo-cat-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: min(var(--radius), 6px); background: var(--color-muted); color: var(--color-muted-foreground); flex: none; > .demo-icon > svg { width: 14px; height: 14px; } }
+  .demo-share { display: inline-block; min-width: 2.75em; text-align: right; font-weight: 600; }
   .demo-chart-key {
     display: flex;
     flex-wrap: wrap;
@@ -97,41 +128,68 @@
   .demo-chart { flex: 1; display: grid; grid-template: minmax(220px, 1fr) auto / auto minmax(0, 1fr); gap: 8px 12px; min-width: 0; }
   .demo-chart-axis { position: relative; width: 3em; font-size: .75rem; color: var(--color-muted-foreground); font-variant-numeric: tabular-nums; > span { position: absolute; right: 0; translate: 0 -50%; white-space: nowrap; } }
   .demo-chart-plot { position: relative; min-width: 0; touch-action: pan-y; border-radius: 2px; > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } &:focus-visible { outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent); outline-offset: 4px; } }
-  .demo-chart-grid { fill: none; stroke: var(--color-border); stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .demo-chart-line { fill: none; stroke: var(--color-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .demo-chart-grid { fill: none; stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+  .demo-chart-base { fill: none; stroke: var(--color-border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .demo-chart-line { fill: none; stroke: var(--color-primary); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   /* one day: two bars with their figures over them, and a key and labels that match */
   .demo-chart-bar { fill: var(--color-primary); &.previous { fill: color-mix(in oklab, var(--color-muted-foreground) 70%, var(--color-card)); } }
   .demo-chart-bar-value { position: absolute; translate: -50% calc(-100% - 6px); padding-inline: 4px; border-radius: 2px; background: var(--color-card); font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .demo-chart-prior { fill: none; stroke: var(--color-muted-foreground); stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+  .demo-chart-prior { fill: none; stroke: var(--color-muted-foreground); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.75; vector-effect: non-scaling-stroke; }
   .demo-chart-labels { grid-column: 2; position: relative; height: 1.25rem; font-size: .75rem; color: var(--color-muted-foreground); > span { position: absolute; translate: -50% 0; white-space: nowrap; } > span:first-child { translate: 0 0; } > span:last-child:not(:first-child) { translate: -100% 0; } &.bars > span, &.bars > span:last-child:not(:first-child) { translate: -50% 0; } }
-  .demo-chart-guide { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--color-border); pointer-events: none; }
-  .demo-chart-dot { position: absolute; width: 10px; height: 10px; translate: -50% -50%; border: 2px solid var(--color-card); border-radius: 50%; background: var(--color-primary); pointer-events: none; &.previous { width: 8px; height: 8px; background: var(--color-muted-foreground); } }
+  .demo-chart-guide { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in oklab, var(--color-primary) 35%, var(--color-border)); pointer-events: none; }
+  .demo-chart-dot { position: absolute; width: 10px; height: 10px; translate: -50% -50%; border: 2px solid var(--color-card); border-radius: 50%; background: var(--color-primary); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 20%, transparent); pointer-events: none; &.previous { width: 8px; height: 8px; background: var(--color-muted-foreground); box-shadow: none; } }
   /* the tip sits beside the guide and is held inside the plot at any width */
-  .demo-chart-tip { position: absolute; top: 8px; left: min(var(--x), calc(100% - 12.5rem - 12px)); translate: 12px 0; z-index: 1; display: grid; gap: 2px; width: 12.5rem; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: min(var(--radius), 8px); background: var(--color-card); box-shadow: 0 8px 24px -8px color-mix(in oklab, var(--color-shadow) 30%, transparent); font-size: .75rem; font-variant-numeric: tabular-nums; pointer-events: none; > * { display: flex; justify-content: space-between; gap: 12px; } &.flip { left: max(var(--x), calc(12.5rem + 12px)); translate: calc(-100% - 12px) 0; } }
+  .demo-chart-tip { position: absolute; top: 8px; left: min(var(--x), calc(100% - 12.5rem - 12px)); translate: 12px 0; z-index: 1; display: grid; gap: 3px; width: 12.5rem; padding: 9px 11px; border: 1px solid var(--color-border); border-radius: min(var(--radius), 10px); background: var(--color-card); box-shadow: 0 12px 30px -8px color-mix(in oklab, var(--color-shadow) 28%, transparent), 0 2px 6px -2px color-mix(in oklab, var(--color-shadow) 12%, transparent); font-size: .75rem; font-variant-numeric: tabular-nums; pointer-events: none; > * { display: flex; justify-content: space-between; gap: 12px; } &.flip { left: max(var(--x), calc(12.5rem + 12px)); translate: calc(-100% - 12px) 0; } }
   .demo-product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-gap); }
   .demo-product-card {
     padding: 0;
     gap: 0;
     overflow: hidden;
-    transition: border-color .15s;
-    @media (hover: hover) { &:hover { border-color: var(--color-primary); } }
+    transition: border-color var(--duration-fast), box-shadow var(--duration-fast), translate var(--duration-fast) ease-out;
+    @media (hover: hover) {
+      &:hover {
+        border-color: color-mix(in oklab, var(--color-primary) 55%, var(--color-border));
+        box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--color-shadow) 18%, transparent);
+      }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      &:hover {
+        translate: 0 -2px;
+        .demo-product-art { scale: 1.04; }
+      }
+    }
     &:focus-visible { outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent); outline-offset: 0; border-color: var(--color-ring); }
     h2 { font-weight: 600; font-size: .875rem; line-height: 1.3; }
   }
   .demo-product-stage {
     position: relative;
     background-color: var(--demo-stage);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-border) 65%, transparent);
     min-width: 0;
     /* a solid or outlined badge on the grey stage sits on a card-coloured chip so it shows; a soft one already does */
     > .demo-stage-badges { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; > .badge:not(.soft) { background: var(--color-card); border-color: var(--color-border); } }
     > img { height: 210px; width: 100%; object-fit: contain; }
   }
-  .demo-product-art { display: block; width: 100%; height: 195px; }
+  .demo-product-art { display: block; width: 100%; height: 195px; transition: scale var(--duration-slow) var(--ease-smooth); }
   .demo-product-card-body { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 16px; p { margin-top: 4px; } > strong { font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; } }
   .demo-activity-list {
-    li { display: flex; align-items: center; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--color-border); }
-    li:last-child { border-bottom: 0; padding-bottom: 0; }
-    li:first-child { padding-top: 0; }
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-inline: -10px;
+      padding: 10px;
+      border-radius: min(var(--radius), 8px);
+      position: relative;
+      transition: background-color var(--duration-fast);
+      @media (hover: hover) {
+        &:hover { background: color-mix(in oklab, var(--color-muted) 65%, transparent); }
+      }
+    }
+    li + li::before { content: ""; position: absolute; top: 0; inset-inline: 10px; height: 1px; background: var(--color-border); pointer-events: none; }
+    li:hover::before, li:hover + li::before { opacity: 0; }
+    li:first-child { margin-top: -6px; }
+    li:last-child { margin-bottom: -6px; }
     li > div { flex: 1; min-width: 0; }
     li p + p { margin-top: 2px; }
   }
@@ -161,9 +219,17 @@
     .demo-sku { display: block; font-size: .75rem; margin-top: 2px; }
   }
   /* a product's picture is a photograph, not interface: it reads the same in both schemes */
-  .demo-product-stage, .demo-gallery-stage, .demo-gallery-view, .demo-thumb { color-scheme: light; background-image: linear-gradient(var(--demo-veil), var(--demo-veil)); }
-  .demo-thumb, .demo-gallery-view { background-image: linear-gradient(var(--demo-veil-sm), var(--demo-veil-sm)); }
-  .demo-thumb { display: block; width: 44px; height: 44px; border-radius: min(var(--radius), 10px); background-color: var(--demo-stage); flex: none; overflow: hidden; svg { width: 100%; height: 100%; } img { width: 100%; height: 100%; object-fit: cover; } }
+  .demo-product-stage, .demo-gallery-stage {
+    color-scheme: light;
+    background-image:
+      linear-gradient(var(--demo-veil), var(--demo-veil)),
+      radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--color-card) 58%, var(--demo-stage)), var(--demo-stage) 76%);
+  }
+  .demo-thumb, .demo-gallery-view {
+    color-scheme: light;
+    background-image: linear-gradient(var(--demo-veil-sm), var(--demo-veil-sm));
+  }
+  .demo-thumb { display: block; width: 44px; height: 44px; border-radius: min(var(--radius), 10px); background-color: var(--demo-stage); border: 1px solid color-mix(in oklab, var(--demo-edge) 70%, transparent); flex: none; overflow: hidden; svg { width: 100%; height: 100%; } img { width: 100%; height: 100%; object-fit: cover; } }
   /* selection takes over the header row, so ticking a row moves nothing under the pointer */
   .demo-selection { position: absolute; inset: 0 0 auto 4rem; z-index: 2; display: flex; align-items: center; gap: 12px; height: calc(3.25rem - 1px); padding-inline: var(--card-p); background: var(--color-card); color: var(--color-foreground); font-size: .875rem; font-weight: 400; }
   /* the footer's rule runs edge to edge like the table's, and closes the last row */
@@ -181,12 +247,13 @@
     flex: 1;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
+    min-height: 224px;
     background-color: var(--demo-stage);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-border) 65%, transparent);
     .demo-product-art { height: 210px; }
     > img { width: 100%; max-height: 240px; object-fit: contain; }
   }
-  .demo-gallery-views { display: flex; align-items: center; gap: 8px; padding: 16px 24px; }
+  .demo-gallery-views { display: flex; align-items: center; gap: 8px; padding: 14px 20px; }
   .dropdown .nav > button { color: var(--color-foreground); }
   .demo-gallery-view {
     width: 52px;
@@ -195,12 +262,16 @@
     border: 1px solid var(--demo-edge);
     border-radius: min(var(--radius), 8px);
     cursor: pointer;
+    transition: border-color var(--duration-fast), box-shadow var(--duration-fast), translate var(--duration-fast) ease-out;
     .demo-product-art { width: 100%; height: 100%; }
+    @media (hover: hover) {
+      &:hover { border-color: color-mix(in oklab, var(--demo-selected) 60%, var(--demo-edge)); }
+    }
     &[aria-pressed="true"] { border-color: var(--demo-selected); box-shadow: 0 0 0 1px var(--demo-selected); }
     &:focus-visible { outline: 3px solid color-mix(in oklab, var(--demo-selected) 50%, transparent); border-color: var(--demo-selected); }
   }
-  /* the facts stay in view beside a long history */
-  .demo-detail-side { position: sticky; top: var(--spacing-gap); display: flex; flex-direction: column; gap: var(--spacing-gap); min-width: 0; }
+  /* the facts stay in view beside a long history, clearing the sticky header */
+  .demo-detail-side { position: sticky; top: calc(60px + var(--spacing-gap)); display: flex; flex-direction: column; gap: var(--spacing-gap); min-width: 0; }
   /* a record's history: each entry's time at the end of its title line */
   .demo-product-history .timeline > li { grid-template-columns: var(--timeline-marker) minmax(0, 1fr) auto; padding-bottom: 20px; &:last-child { padding-bottom: 0; } > :is(p, blockquote) { grid-column: 2 / -1; } > p:first-of-type { grid-column: 2; } > time { grid-column: 3; grid-row: 1; margin: 0; } }
   /* the inventory table measures its own card, which a narrow column squeezes well before the phone: the SKU folds under the finish */
@@ -213,9 +284,9 @@
   }
   /* Choose channels lands here: the card shows it for a pointer, which gets no focus ring on a switch */
   .demo-availability.demo-landed { border-color: var(--color-ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ring) 50%, transparent); }
-  .demo-channels { display: flex; flex-direction: column; gap: 12px; }
-  .demo-channel { display: flex; align-items: center; justify-content: space-between; gap: 10px; strong { display: block; font-size: .875rem; font-weight: 500; } div > span { display: block; font-size: .75rem; margin-top: 2px; } }
-  .demo-price { font-size: 1.25rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; font-variant-numeric: tabular-nums; > span { letter-spacing: 0; margin-inline-start: 2px; } }
+  .demo-channels { display: flex; flex-direction: column; gap: 10px; }
+  .demo-channel { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: min(var(--radius), 10px); background: color-mix(in oklab, var(--color-muted) 55%, transparent); border: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent); strong { display: block; font-size: .875rem; font-weight: 500; } div > span { display: block; font-size: .75rem; margin-top: 2px; } }
+  .demo-price { font-size: 1.5rem; font-weight: 650; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; > span { letter-spacing: 0; margin-inline-start: 2px; } }
   .demo-editor { --dialog-w: 29rem; }
   /* the app's headings: a card title reads a step above body text, a dialog title a step above that, and a dialog's lead line is a small caption over it */
   .demo-page .card > header :is(h2, h3) { font-size: 1rem; }
@@ -319,6 +390,6 @@
   /* the narrowest phones drop the tab counts so the four tabs stay on one line */
   @media (width < 24rem) { .demo-list-tabs .badge, .demo-export-scope { display: none; } .demo-selection { gap: 8px; padding-inline-start: 4px; } }
   @media (prefers-reduced-motion: reduce) {
-    .demo-product-card { transition: none; }
+    .demo-product-card, .demo-product-art, .demo-gallery-view, .demo-stat { transition: none; }
   }
 }

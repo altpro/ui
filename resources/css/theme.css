@@ -5,47 +5,49 @@
    whatever the import order. Every colour is light-dark() so one token
    serves both schemes; see scheme.css for how the scheme is chosen. */
 @theme default {
-  --color-background: light-dark(oklch(1 0 0), oklch(0.235 0.013 258)); /* dark: a step below One Dark Pro sidebar #21252b */
-  --color-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  /* Light: barely-there architectural cool paper ground so pure white cards lift cleanly;
+     Dark: velvety obsidian-slate canvas with refined graphite surfaces and crisp hairline borders. */
+  --color-background: light-dark(oklch(0.984 0.002 260), oklch(0.165 0.012 260));
+  --color-foreground: light-dark(oklch(0.17 0.014 260), oklch(0.965 0.006 260));
 
-  --color-card: light-dark(oklch(1 0 0), oklch(0.265 0.016 264)); /* dark: a step below One Dark Pro editor #282c34 */
-  --color-card-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --color-card: light-dark(oklch(1 0 0), oklch(0.205 0.014 262));
+  --color-card-foreground: light-dark(oklch(0.17 0.014 260), oklch(0.965 0.006 260));
 
-  --color-muted: light-dark(oklch(0.96 0 0), oklch(0.30 0.018 262));
-  --color-muted-foreground: light-dark(oklch(0.5 0 0), oklch(0.708 0 0));
+  --color-muted: light-dark(oklch(0.952 0.005 260), oklch(0.255 0.016 262));
+  --color-muted-foreground: light-dark(oklch(0.48 0.014 260), oklch(0.715 0.012 260));
 
-  --color-border: light-dark(oklch(0.9 0 0), oklch(0.386 0.024 266)); /* dark: #3e4451 */
+  --color-border: light-dark(oklch(0.9 0.006 260), oklch(0.315 0.018 264));
   /* the edge of a control known only by its border (an empty input, an unticked
      box): 3:1 on background, card and muted in both schemes (WCAG 1.4.11).
      --color-border is for dividers and is far lighter. */
-  --color-input: light-dark(oklch(0.62 0 0), oklch(0.6 0.02 264));
+  --color-input: light-dark(oklch(0.585 0.01 260), oklch(0.57 0.018 264));
   --color-ring: var(--color-primary);
   /* shadows take this at 30-40% alpha; the backdrop sits behind a modal */
-  --color-shadow: oklch(0 0 0);
-  --color-backdrop: light-dark(oklch(0 0 0 / 0.5), oklch(0 0 0 / 0.7));
+  --color-shadow: oklch(0.14 0.02 260);
+  --color-backdrop: light-dark(oklch(0.14 0.02 260 / 0.45), oklch(0.05 0.015 260 / 0.72));
   /* a solid fill's hover is the fill with 10% of this mixed in: darker in light, lighter in dark */
   --color-hover-mix: light-dark(oklch(0 0 0), oklch(1 0 0));
 
-  --color-primary: light-dark(oklch(0.52 0.2 262), oklch(0.73 0.15 262));
-  --color-primary-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+  --color-primary: light-dark(oklch(0.49 0.215 262), oklch(0.72 0.16 260));
+  --color-primary-foreground: light-dark(oklch(0.99 0 0), oklch(0.14 0.02 262));
 
-  --color-secondary: light-dark(oklch(0.93 0 0), oklch(0.386 0.024 266));
-  --color-secondary-foreground: light-dark(oklch(0.2 0 0), oklch(0.985 0 0));
+  --color-secondary: light-dark(oklch(0.935 0.008 260), oklch(0.295 0.02 262));
+  --color-secondary-foreground: light-dark(oklch(0.22 0.016 260), oklch(0.965 0.006 260));
 
-  --color-info: light-dark(oklch(0.5 0.14 230), oklch(0.75 0.13 230));
-  --color-info-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+  --color-info: light-dark(oklch(0.49 0.15 235), oklch(0.75 0.135 235));
+  --color-info-foreground: light-dark(oklch(0.99 0 0), oklch(0.14 0.02 235));
 
-  --color-success: light-dark(oklch(0.5 0.15 150), oklch(0.75 0.17 150));
-  --color-success-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+  --color-success: light-dark(oklch(0.48 0.145 155), oklch(0.75 0.155 155));
+  --color-success-foreground: light-dark(oklch(0.99 0 0), oklch(0.14 0.02 155));
 
-  --color-warning: light-dark(oklch(0.8 0.17 80), oklch(0.82 0.17 80));
-  --color-warning-foreground: oklch(0.2 0.02 80);
+  --color-warning: light-dark(oklch(0.81 0.165 82), oklch(0.83 0.155 82));
+  --color-warning-foreground: oklch(0.21 0.035 72);
   /* warning drawn on the page rather than as a fill (outlined and ghost text,
      an icon, a bar, a dot): amber is too light on white, so light darkens it */
-  --color-warning-accent: light-dark(oklch(from var(--color-warning) 0.5 c h), var(--color-warning));
+  --color-warning-accent: light-dark(oklch(from var(--color-warning) 0.48 c h), var(--color-warning));
 
-  --color-danger: light-dark(oklch(0.55 0.22 27), oklch(0.74 0.18 27));
-  --color-danger-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+  --color-danger: light-dark(oklch(0.52 0.21 24), oklch(0.73 0.18 24));
+  --color-danger-foreground: light-dark(oklch(0.99 0 0), oklch(0.14 0.02 24));
 
   /* Hue fills, named after Tailwind's hues but not its scale: one tint in
      light, one deep shade in dark. Text on them is derived by the component

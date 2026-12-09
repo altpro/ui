@@ -55,6 +55,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       text-align: center;
+      box-shadow: 0 6px 16px -4px color-mix(in oklab, var(--color-shadow) 30%, transparent);
     }
     &::before {
       content: "";
@@ -74,6 +75,10 @@
       opacity: 1;
       scale: 1;
       transition-delay: 0.3s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::before, &::after { transition-duration: 0s; }
     }
   }
 }

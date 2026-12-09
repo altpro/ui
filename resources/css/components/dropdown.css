@@ -19,7 +19,9 @@
     /* capped: a pill-radius theme should not turn a panel into an ellipse */
     --dropdown-radius: min(var(--radius), 1rem);
     --dropdown-gap: 0.25rem;
-    --dropdown-shadow: 0 8px 24px -8px color-mix(in oklab, var(--color-shadow) 30%, transparent);
+    --dropdown-shadow:
+      0 12px 32px -8px color-mix(in oklab, var(--color-shadow) 26%, transparent),
+      0 2px 6px -2px color-mix(in oklab, var(--color-shadow) 12%, transparent);
 
     position-anchor: auto;
     position-area: var(--dropdown-y) var(--dropdown-x);
@@ -30,6 +32,7 @@
     min-width: 10rem;
     max-width: min(24rem, calc(100vw - 1rem));
     overflow: auto;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
     padding: 1rem;
     border: 1px solid var(--color-border);

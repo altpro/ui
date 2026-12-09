@@ -18,7 +18,9 @@
     gap: 0.5rem;
     padding-block: var(--save-bar-py);
     border-top: 1px solid var(--color-border);
-    background: var(--save-bar-bg);
+    background: color-mix(in oklab, var(--save-bar-bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -4px 16px -8px color-mix(in oklab, var(--color-shadow) 12%, transparent);
 
     > [role="status"] {
       /* a basis that is huge below 30rem, so it fills a line, and negative (so 0) above it, so it shares one */

@@ -29,19 +29,40 @@
     padding-inline: var(--btn-px);
     font-size: var(--btn-text);
     font-weight: 500;
+    letter-spacing: -0.005em;
     line-height: 1;
     white-space: nowrap;
     border: 1px solid transparent;
     border-radius: var(--btn-radius);
     background: var(--btn-bg);
     color: var(--btn-fg);
+    box-shadow:
+      inset 0 1px 0 light-dark(color-mix(in oklab, var(--color-card) 20%, transparent), color-mix(in oklab, var(--color-foreground) 14%, transparent)),
+      0 1px 2px color-mix(in oklab, var(--color-shadow) 8%, transparent);
     cursor: pointer;
     user-select: none;
     text-decoration: none;
-    transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--duration-fast),
+      border-color var(--duration-fast),
+      color var(--duration-fast),
+      box-shadow var(--duration-fast),
+      scale var(--duration-fast) ease-out;
 
-    &:hover {
-      background: var(--btn-hover);
+    > svg {
+      flex: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--btn-hover);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &:not(:disabled, [aria-disabled="true"], :has(:disabled), .loading):active {
+        scale: 0.96;
+      }
     }
     &:disabled, &[aria-disabled="true"], &:has(:disabled) {
       opacity: 0.5;
@@ -105,13 +126,22 @@
     &.outlined, &.ghost {
       background: transparent;
       color: var(--btn-accent);
-      &:hover {
-        background: color-mix(in oklab, var(--btn-accent) 10%, transparent);
+      box-shadow: none;
+      @media (hover: hover) {
+        &:hover {
+          background: color-mix(in oklab, var(--btn-accent) 10%, transparent);
+        }
       }
     }
     &.outlined {
       border-color: var(--btn-outline);
+      box-shadow: 0 1px 2px color-mix(in oklab, var(--color-shadow) 4%, transparent);
       --join-divider: var(--btn-outline);
+      @media (hover: hover) {
+        &:hover {
+          border-color: color-mix(in oklab, var(--btn-outline) 70%, var(--btn-accent));
+        }
+      }
     }
     /* toggle: the input is the click target and the focus stop; the label is the look */
     &:is(label) {
@@ -129,9 +159,16 @@
     &:is(:has(:checked), [aria-pressed="true"]) {
       background: var(--btn-bg);
       color: var(--btn-fg);
-      &:hover {
-        background: var(--btn-hover);
+      @media (hover: hover) {
+        &:hover {
+          background: var(--btn-hover);
+        }
       }
+    }
+    /* joined buttons stay flush with their neighbours on press */
+    .join > & {
+      box-shadow: none;
+      &:active { scale: none; }
     }
     /* forced colours drop the fill that marks a checked toggle or the current page */
     &:is(:has(:checked), [aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
@@ -155,5 +192,9 @@
     &.sm { --btn-h: 2rem;    --btn-px: 0.75rem; }
     &.lg { --btn-h: 2.5rem;  --btn-px: 1.5rem;  --btn-text: var(--text-base, 1rem); }
     &.xl { --btn-h: 3rem;    --btn-px: 2rem;    --btn-text: var(--text-lg, 1.125rem); }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0s;
+    }
   }
 }

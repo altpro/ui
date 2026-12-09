@@ -11,7 +11,8 @@ const uid = useId().replaceAll(':', '');
       <linearGradient :id="uid + '-edge'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--demo-object-edge, var(--color-primary))"/><stop offset="1" stop-color="var(--demo-object, var(--color-foreground))"/></linearGradient>
       <pattern :id="uid + '-mesh'" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="var(--demo-object-highlight, var(--color-card))" opacity=".45"/></pattern>
     </defs>
-    <ellipse cx="228" cy="310" rx="112" ry="11" fill="var(--demo-object, var(--color-foreground))" opacity=".12"/>
+    <ellipse cx="224" cy="312" rx="118" ry="13" fill="var(--demo-object, var(--color-foreground))" opacity=".09"/>
+    <ellipse cx="224" cy="311" rx="72" ry="7" fill="var(--demo-object, var(--color-foreground))" opacity=".12"/>
     <g :transform="`rotate(${angle} 220 180)`">
       <g v-if="kind === 'headphones'" transform="rotate(-14 220 180)">
         <path d="M127 216V150a93 93 0 0 1 186 0v66" fill="none" stroke="var(--demo-object, var(--color-foreground))" stroke-width="27"/>

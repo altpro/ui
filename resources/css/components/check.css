@@ -50,7 +50,13 @@
       background: var(--color-background);
       color: var(--check-fg);
       cursor: pointer;
-      transition: background-color var(--duration-fast), border-color var(--duration-fast);
+      transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast);
+
+      @media (hover: hover) {
+        &:hover:not(:disabled, :checked, :focus-visible, [aria-invalid="true"]) {
+          border-color: color-mix(in oklab, var(--check-border) 65%, var(--color-foreground));
+        }
+      }
 
       &::before {
         content: "";
@@ -58,7 +64,7 @@
         height: calc(var(--check-size) * 0.7);
         background: currentColor;
         scale: 0;
-        transition: scale var(--duration-fast);
+        transition: scale var(--duration-fast) var(--ease-smooth);
       }
       /* only a checkbox: a radio matches :indeterminate while its group has nothing checked */
       &:is(:checked, :where([type="checkbox"]):indeterminate) {
@@ -136,8 +142,9 @@
         width: calc(var(--check-size) - 6px);
         height: calc(var(--check-size) - 6px);
         border-radius: 50%;
+        box-shadow: 0 1px 2px color-mix(in oklab, var(--color-shadow) 24%, transparent);
         scale: 1;
-        transition: translate var(--duration-fast);
+        transition: translate var(--duration-fast) var(--ease-smooth);
       }
       &:checked::before {
         translate: calc(var(--check-size) * 0.75);
@@ -153,5 +160,9 @@
     &.sm { --check-size: 1.25rem; }
     &.lg { --check-size: 1.75rem; --check-text: var(--text-base, 1rem); }
     &.xl { --check-size: 2rem;    --check-text: var(--text-lg, 1.125rem); }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:is(input), > input, &:is(input)::before, > input::before { transition-duration: 0s; }
+    }
   }
 }

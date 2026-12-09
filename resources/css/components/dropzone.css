@@ -54,9 +54,11 @@
         height: 1.5rem;
       }
       /* the var, not border-color, so the invalid red below still wins */
-      &:hover {
-        --dropzone-border: var(--color-muted-foreground);
-        background: color-mix(in oklab, var(--color-muted) 50%, transparent);
+      @media (hover: hover) {
+        &:hover {
+          --dropzone-border: color-mix(in oklab, var(--dropzone-ring) 45%, var(--color-input));
+          background: color-mix(in oklab, var(--color-primary) 4%, var(--color-card));
+        }
       }
       &:has([aria-invalid="true"], :user-invalid:not(form[novalidate] *)) {
         --dropzone-border: var(--color-danger);
@@ -76,7 +78,7 @@
     &.dragging > label {
       border-style: solid;
       border-color: var(--dropzone-ring);
-      background: color-mix(in oklab, var(--color-muted) 50%, transparent);
+      background: color-mix(in oklab, var(--color-primary) 7%, var(--color-card));
     }
 
     > ul:not(.error) {

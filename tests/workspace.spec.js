@@ -362,16 +362,17 @@ test('the last channel asks before it takes a product off sale, and history titl
   await expect(studio).not.toBeChecked();
   await expect(page.locator('.demo-record-title')).toContainText('Off sale');
   await expect(page.locator('.demo-record-actions .btn.primary')).toHaveText('Choose channels');
+  const restingShadow = await page.locator('.demo-availability').evaluate(el => getComputedStyle(el).boxShadow);
   await page.locator('.demo-record-actions .btn.primary').click();
-  await expect(page.locator('.demo-availability')).not.toHaveCSS('box-shadow', 'none');
+  await expect(page.locator('.demo-availability')).not.toHaveCSS('box-shadow', restingShadow);
   // moving between the switches keeps the mark; leaving the card or making the change ends it
   await page.keyboard.press('Tab');
-  await expect(page.locator('.demo-availability')).not.toHaveCSS('box-shadow', 'none');
+  await expect(page.locator('.demo-availability')).not.toHaveCSS('box-shadow', restingShadow);
   await page.locator('.demo-record-actions').getByRole('button', { name: 'Edit product', exact: true }).focus();
-  await expect(page.locator('.demo-availability')).toHaveCSS('box-shadow', 'none');
+  await expect(page.locator('.demo-availability')).toHaveCSS('box-shadow', restingShadow);
   await page.locator('.demo-record-actions .btn.primary').click();
   await page.locator('.demo-availability label.switch').first().click();
-  await expect(page.locator('.demo-availability')).toHaveCSS('box-shadow', 'none');
+  await expect(page.locator('.demo-availability')).toHaveCSS('box-shadow', restingShadow);
   await expect(page.locator('.demo-record-actions .btn.primary')).toHaveText('Edit product');
   await page.locator('.demo-availability label.switch').first().click();
   await page.getByRole('button', { name: 'Take off sale', exact: true }).click();

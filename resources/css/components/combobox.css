@@ -48,6 +48,7 @@
         margin: 0;
         padding: 0;
         overflow: auto;
+        overscroll-behavior: contain;
         list-style: none;
         scrollbar-width: thin;
       }
@@ -59,6 +60,7 @@
         padding-inline: 0.5rem;
         border-radius: calc(min(var(--radius), 1rem) - 2px);
         cursor: pointer;
+        transition: background-color var(--duration-fast);
         &:hover, &[data-active] {
           background: var(--color-muted);
         }

@@ -59,6 +59,7 @@
         background: var(--steps-marker-bg);
         color: var(--steps-marker-fg);
         font-weight: 600;
+        font-variant-numeric: tabular-nums;
         z-index: 1;
       }
       /* the line from this marker to the next */
@@ -80,7 +81,11 @@
       &[aria-current] {
         color: var(--color-foreground);
         font-weight: 600;
-        &::before { background: var(--steps-active-bg); color: var(--steps-active-fg); }
+        &::before {
+          background: var(--steps-active-bg);
+          color: var(--steps-active-fg);
+          box-shadow: 0 0 0 4px color-mix(in oklab, var(--steps-active-bg) 16%, transparent);
+        }
       }
 
       a {

@@ -19,7 +19,7 @@ export const presetStyles = `@layer components {
     }
   }
   .demo-header {
-    background: var(--demo-chrome-bg, transparent);
+    background: color-mix(in oklab, var(--demo-chrome-bg, var(--color-card)) 88%, transparent);
     color: var(--demo-chrome-fg, var(--color-foreground));
     .btn {
       --btn-accent: var(--demo-chrome-fg, var(--color-foreground));
@@ -45,7 +45,26 @@ export const presetStyles = `@layer components {
   }
 }`;
 export const presets = {
-  default: { name: 'Default', description: 'The original altpro/ui palette and typography.', values: {} },
+  default: { name: 'Default', description: 'Refined architectural neutrals, electric cobalt and crisp elevation.', values: {} },
+  neon: {
+    name: 'Neon', description: 'Deep obsidian, crisp alabaster and electric indigo-violet with subtle ambient light.',
+    values: {
+      ...palette({
+        background: ['#f6f7fb', '#0d0f1a'], foreground: ['#15172a', '#f2f4ff'],
+        card: ['#ffffff', '#15192b'], 'card-foreground': ['#15172a', '#f2f4ff'],
+        muted: ['#eceef6', '#1e243b'], 'muted-foreground': ['#505773', '#a6aecb'],
+        border: ['#dce0ee', '#2b3352'], input: ['#676e8a', '#7c85a6'],
+        primary: ['#4338ca', '#949eff'], 'primary-foreground': ['#ffffff', '#0e1026'],
+        secondary: ['#e5e7f8', '#252c4a'], 'secondary-foreground': ['#2c276e', '#e7eaff'],
+      }),
+      '--color-ring': 'var(--color-primary)', '--radius': '0.625rem',
+      '--demo-backdrop': 'radial-gradient(ellipse 70% 45% at 85% -10%, color-mix(in oklab, var(--color-primary) 9%, transparent), transparent 70%)',
+      '--demo-stage': pair('#eceffa', '#222947'),
+      '--demo-object': pair('#1e2342', '#cbd4ff'),
+      '--demo-object-edge': pair('#4f5b93', '#8c99d4'),
+      '--demo-object-highlight': pair('#9aa6d8', '#eef1ff'),
+    },
+  },
   sol: {
     name: 'Sol', description: 'Mineral blue, porcelain surfaces and cobalt. A calm workspace for everyday work.',
     values: {

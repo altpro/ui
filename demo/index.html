@@ -13,80 +13,193 @@
 <div class="flex min-w-0 flex-1 flex-col">
 <header></header>
 <main>
-  <section class="space-y-3">
-    <h1 class="text-3xl font-semibold tracking-tight">altpro/ui</h1>
-    <p class="muted">An HTML and CSS component layer for Tailwind v4, with Blade and Vue versions of the components that need them. Tailwind does layout. altpro/ui does the components.</p>
-  </section>
-
-  <section class="space-y-3">
-    <h2 class="text-xl font-semibold">Install</h2>
-    <p>In a Laravel app, add the repository to <code>composer.json</code>, then:</p>
-<pre>composer require altpro/ui</pre>
-    <p>Then in <code>resources/css/app.css</code>:</p>
-<pre>@import "tailwindcss";
-@import "../../vendor/altpro/ui/resources/css/ui.css";</pre>
-    <p>Anywhere else: <code>npm install github:&lt;owner&gt;/ui</code>, then:</p>
-<pre>@import "tailwindcss";
-@import "@altpro/ui";
-
-/* optional overrides */
-@theme {
-  --color-primary: light-dark(oklch(0.55 0.2 30), oklch(0.72 0.15 30));
-  --color-primary-foreground: light-dark(white, oklch(0.145 0 0));
-}
-:root { --radius: 9999px; }</pre>
-  </section>
-
-  <section class="space-y-3">
-    <h2 class="text-xl font-semibold">How classes compose</h2>
-    <p>One base class, then bare modifier words. Utilities still win when you need them.</p>
-<pre>&lt;button class="btn primary lg"&gt;Save&lt;/button&gt;
-&lt;a class="btn outlined danger sm"&gt;Delete&lt;/a&gt;
-&lt;button class="btn primary w-full rounded-none"&gt;Tailwind overrides&lt;/button&gt;</pre>
-    <div class="flex flex-wrap items-center gap-3">
-      <button class="btn primary lg">Save</button>
-      <a href="#" class="btn outlined danger sm">Delete</a>
-      <button class="btn primary rounded-none">Tailwind overrides</button>
+  <section class="demo-hero">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="badge soft primary">Tailwind v4</span>
+      <span class="badge soft success dot">WCAG 2.2 AA</span>
+      <span class="badge outlined">Native HTML first</span>
+      <span class="badge outlined">Light &amp; dark tokens</span>
+    </div>
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">altpro/ui</h1>
+    <p class="max-w-2xl text-base leading-relaxed muted">An HTML and CSS component layer for Tailwind v4, with Blade and Vue components where behaviour needs JavaScript. Tailwind handles layout; altpro/ui handles the craft.</p>
+    <div class="flex flex-wrap items-center gap-3 pt-1">
+      <a class="btn primary" href="app/dashboard.html">Explore Forma demo <span aria-hidden="true">→</span></a>
+      <a class="btn outlined" href="theme.html">Theme &amp; tokens</a>
+      <button class="btn ghost" command="show-modal" commandfor="theme">Customise theme</button>
     </div>
   </section>
 
-  <section class="space-y-3">
-    <h2 class="text-xl font-semibold">Components</h2>
-    <ul class="list-disc pl-5">
-      <li><a class="link" href="button.html">Button</a></li>
-      <li><a class="link" href="join.html">Join</a></li>
-      <li><a class="link" href="field.html">Field</a></li>
-      <li><a class="link" href="check.html">Checkbox, radio, switch</a></li>
-      <li><a class="link" href="badge.html">Badge</a></li>
-      <li><a class="link" href="avatar.html">Avatar</a></li>
-      <li><a class="link" href="nav.html">Nav</a></li>
-      <li><a class="link" href="breadcrumb.html">Breadcrumb</a></li>
-      <li><a class="link" href="dropdown.html">Dropdown</a></li>
-      <li><a class="link" href="combobox.html">Combobox</a></li>
-      <li><a class="link" href="tooltip.html">Tooltip</a></li>
-      <li><a class="link" href="card.html">Card</a></li>
-      <li><a class="link" href="dialog.html">Dialog and drawer</a></li>
-      <li><a class="link" href="accordion.html">Accordion</a></li>
-      <li><a class="link" href="table.html">Table</a></li>
-      <li><a class="link" href="alert.html">Alert</a></li>
-      <li><a class="link" href="tabs.html">Tabs</a></li>
-      <li><a class="link" href="progress.html">Progress and meter</a></li>
-      <li><a class="link" href="range.html">Range</a></li>
-      <li><a class="link" href="pagination.html">Pagination (pattern)</a></li>
-      <li><a class="link" href="loading.html">Loading: skeleton and spinner</a></li>
-      <li><a class="link" href="steps.html">Steps</a></li>
-      <li><a class="link" href="timeline.html">Timeline</a></li>
-      <li><a class="link" href="toast.html">Toast</a></li>
-      <li><a class="link" href="stat.html">Stat (pattern)</a></li>
-      <li><a class="link" href="theme.html">Theme and colour scheme regions</a></li>
-      <li><a class="link" href="app/dashboard.html">Sample app: dashboard</a></li>
-      <li><a class="link" href="app/products.html">Sample app: product catalogue</a></li>
-      <li><a class="link" href="app/product.html">Sample app: product page</a></li>
-      <li><a class="link" href="app/activity.html">Sample app: activity</a></li>
-    </ul>
+  <section class="space-y-4" aria-labelledby="preview-heading">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="preview-heading" class="text-xl font-semibold">Live component specimen</h2>
+      <p class="text-sm muted">Try the theme switcher or preset drawer in the header — every surface adapts live.</p>
+    </div>
+    <div class="grid gap-4 lg:grid-cols-3">
+      <div class="card">
+        <header>
+          <hgroup>
+            <h3>Actions &amp; status</h3>
+            <p>Composable modifiers, zero prefixes.</p>
+          </hgroup>
+        </header>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="btn primary sm">Publish</button>
+          <button class="btn outlined sm">Preview</button>
+          <button class="btn ghost sm">Cancel</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="badge soft success dot">Live</span>
+          <span class="badge soft warning dot">Low stock</span>
+          <span class="badge soft danger dot">Overdue</span>
+          <span class="badge outlined">Audio</span>
+        </div>
+        <div class="mt-auto space-y-2 pt-2">
+          <div class="flex items-center justify-between text-xs muted">
+            <span>Quarterly target</span>
+            <span class="font-medium text-foreground tabular-nums">78%</span>
+          </div>
+          <progress class="progress sm" value="78" max="100" aria-label="Quarterly target"></progress>
+        </div>
+      </div>
+
+      <div class="card">
+        <header>
+          <hgroup>
+            <h3>Form controls</h3>
+            <p>Native elements with crisp focus rings.</p>
+          </hgroup>
+        </header>
+        <div class="field">
+          <label for="hero-workspace">Workspace</label>
+          <input id="hero-workspace" class="input sm" type="text" value="Forma Studio">
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <label class="switch sm"><input type="checkbox" role="switch" checked> Live inventory alerts</label>
+        </div>
+        <div class="mt-auto pt-1">
+          <div class="join w-full" role="radiogroup" aria-label="Billing interval">
+            <label class="btn outlined sm flex-1"><input type="radio" name="hero-billing" checked> Monthly</label>
+            <label class="btn outlined sm flex-1"><input type="radio" name="hero-billing"> Annual</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <header>
+          <hgroup>
+            <h3>Feedback &amp; regions</h3>
+            <p>Self-contained surfaces and scheme flips.</p>
+          </hgroup>
+        </header>
+        <div class="alert info">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <p>All tokens use <code>light-dark()</code> for instant scheme regions.</p>
+        </div>
+        <div class="inverse flex items-center justify-between gap-3 rounded-[min(var(--radius),0.625rem)] border border-border p-3 mt-auto">
+          <div class="flex items-center gap-2.5">
+            <div class="join">
+              <span class="avatar sm indigo">AM</span>
+              <span class="avatar sm emerald">LH</span>
+              <span class="avatar sm amber">MN</span>
+            </div>
+            <span class="text-xs font-medium">.inverse region</span>
+          </div>
+          <a href="theme.html" class="btn primary xs">Inspect</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid gap-6 lg:grid-cols-2" aria-labelledby="install-heading">
+    <div class="card">
+      <header>
+        <hgroup>
+          <h2 id="install-heading" class="text-base">Install</h2>
+          <p>Works in Laravel with Composer or any Vite project via npm.</p>
+        </hgroup>
+      </header>
+      <div class="tabs">
+        <label><input type="radio" name="install-tab" checked> Laravel</label>
+        <label><input type="radio" name="install-tab"> npm / Vite</label>
+        <div class="space-y-3 pt-4">
+          <p class="text-sm muted">Add the repository to <code>composer.json</code>, then require the package:</p>
+<pre>composer require altpro/ui</pre>
+          <p class="text-sm muted">Import in <code>resources/css/app.css</code>:</p>
+<pre>@import "tailwindcss";
+@import "../../vendor/altpro/ui/resources/css/ui.css";</pre>
+        </div>
+        <div class="space-y-3 pt-4">
+          <p class="text-sm muted">Install from GitHub, then import and brand with tokens:</p>
+<pre>@import "tailwindcss";
+@import "@altpro/ui";
+
+@theme {
+  --color-primary: light-dark(oklch(0.49 0.215 262), oklch(0.72 0.16 260));
+}
+:root { --button-radius: 9999px; }</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <header>
+        <hgroup>
+          <h2 class="text-base">How classes compose</h2>
+          <p>One base class, bare modifier words in any order. Tailwind utilities always win.</p>
+        </hgroup>
+      </header>
+<pre>&lt;button class="btn primary lg"&gt;Save&lt;/button&gt;
+&lt;a class="btn outlined danger sm"&gt;Delete&lt;/a&gt;
+&lt;button class="btn primary rounded-none"&gt;Overrides&lt;/button&gt;</pre>
+      <div class="mt-auto flex flex-wrap items-center gap-3 pt-2">
+        <button class="btn primary lg">Save</button>
+        <a href="#install-heading" class="btn outlined danger sm">Delete</a>
+        <button class="btn primary rounded-none">Overrides</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-4" aria-labelledby="app-heading">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="app-heading" class="text-xl font-semibold">Sample application</h2>
+      <p class="text-sm muted">Forma, a full multi-screen workspace built exclusively from altpro/ui components.</p>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <a class="demo-component-link" href="app/dashboard.html">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+        <span>Overview</span>
+      </a>
+      <a class="demo-component-link" href="app/products.html">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></svg>
+        <span>Products</span>
+      </a>
+      <a class="demo-component-link" href="app/product.html">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+        <span>Product detail</span>
+      </a>
+      <a class="demo-component-link" href="app/activity.html">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><circle cx="4" cy="6" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="4" cy="18" r="1.5"/></svg>
+        <span>Activity log</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="space-y-4" aria-labelledby="components-heading">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="components-heading" class="text-xl font-semibold">Components</h2>
+      <p class="text-sm muted">Every component ships as CSS first; items marked <code>JS</code> also include a Vue component.</p>
+    </div>
+    <div id="component-directory" class="demo-component-grid"></div>
   </section>
 </main>
 </div>
 <script type="module" src="demo.js"></script>
+<script type="module">
+import { components, icon } from "./demo.js";
+document.getElementById("component-directory").innerHTML = components
+  .map(([href, label, ic, extra = ""]) =>
+    `<a class="demo-component-link" href="${href}">${icon(ic)}<span>${label}</span>${extra}</a>`)
+  .join("");
+</script>
 </body>
 </html>

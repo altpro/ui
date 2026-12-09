@@ -11,12 +11,17 @@
 
     color: var(--link-fg);
     text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--link-fg) 45%, transparent);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.22em;
     border-radius: 0.125rem;
+    transition: text-decoration-color var(--duration-fast);
 
-    &:hover {
-      text-decoration-thickness: 2px;
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: var(--link-fg);
+        text-decoration-thickness: 1.5px;
+      }
     }
     &:focus-visible {
       outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent);

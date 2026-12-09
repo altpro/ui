@@ -84,11 +84,14 @@
         inset-inline: 0;
         bottom: 0;
         height: 2px;
-        border-radius: 1px;
+        border-radius: 2px 2px 0 0;
+        transition: background-color var(--duration-fast);
       }
-      &:hover {
-        color: var(--tabs-active-fg);
-        &::before { background: var(--tabs-hover); }
+      @media (hover: hover) {
+        &:hover {
+          color: var(--tabs-active-fg);
+          &::before { background: var(--tabs-hover); }
+        }
       }
       &:focus-visible, &:has(:focus-visible) {
         outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent);

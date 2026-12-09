@@ -563,7 +563,7 @@ const partlySelected = computed(() => !allSelected.value && selected.value.lengt
         <div v-for="stat in stats" :key="stat.label" class="card demo-stat" :class="{ 'demo-stat-long': stat.value.length > 7 }">
           <p class="text-sm muted">{{ stat.label }}</p>
           <p class="demo-stat-value">{{ stat.value }}</p>
-          <p class="text-sm max-md:text-xs font-medium" :class="flat(stat) ? 'muted' : stat.change < 0 ? 'text-danger' : 'text-success'">{{ change(stat) }}</p>
+          <p class="demo-stat-change text-xs font-medium" :class="flat(stat) ? 'flat' : stat.change < 0 ? 'down' : 'up'"><span v-if="!flat(stat)" aria-hidden="true">{{ stat.change < 0 ? '↘' : '↗' }}</span>{{ change(stat) }}</p>
         </div>
       </div>
       <div class="demo-dashboard-main">
@@ -576,16 +576,17 @@ const partlySelected = computed(() => !allSelected.value && selected.value.lengt
             <div class="demo-chart-axis"><span v-for="tick in chart.axis" :key="tick.text" :style="{ top: `${tick.y}%` }">{{ tick.text }}</span></div>
             <div class="demo-chart-plot" :tabindex="singleDay ? null : 0" role="group" :aria-label="singleDay ? 'Sales for the day and the day before' : `Sales by ${chart.unit}. Use the left and right arrow keys to read each ${chart.unit}.`" @pointerdown="pointAt" @pointermove="pointAt" @pointerleave="$event.pointerType === 'mouse' && (pointed = -1)" @pointercancel="pointed = -1" @blur="pointed = -1" @keydown.left.prevent="stepPoint(-1)" @keydown.right.prevent="stepPoint(1)" @keydown.esc="pointed = -1">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" :aria-label="`Sales for ${rangeLabel}: ${stats[0].value}, ${change(stats[0]).toLowerCase()} on the previous ${periodName}.`">
-                <defs><linearGradient id="sales-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--color-primary)" stop-opacity=".14"/><stop offset="1" stop-color="var(--color-primary)" stop-opacity="0"/></linearGradient></defs>
-                <path class="demo-chart-grid" d="M0 0H100M0 33.33H100M0 66.67H100M0 100H100"/>
+                <defs><linearGradient id="sales-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--color-primary)" stop-opacity=".22"/><stop offset=".65" stop-color="var(--color-primary)" stop-opacity=".05"/><stop offset="1" stop-color="var(--color-primary)" stop-opacity="0"/></linearGradient></defs>
+                <path class="demo-chart-grid" d="M0 0H100M0 33.33H100M0 66.67H100"/>
+                <path class="demo-chart-base" d="M0 100H100"/>
                 <template v-if="!singleDay">
                   <polygon :points="`0,100 ${chart.line} 100,100`" fill="url(#sales-fill)"/>
                   <polyline :points="chart.prior" class="demo-chart-prior"/>
                   <polyline :points="chart.line" class="demo-chart-line"/>
                 </template>
                 <template v-else>
-                  <rect class="demo-chart-bar previous" x="27" width="12" :y="chart.points[0].priorY" :height="100 - chart.points[0].priorY"/>
-                  <rect class="demo-chart-bar" x="61" width="12" :y="chart.points[0].y" :height="100 - chart.points[0].y"/>
+                  <rect class="demo-chart-bar previous" x="27" width="12" rx="1.5" :y="chart.points[0].priorY" :height="100 - chart.points[0].priorY"/>
+                  <rect class="demo-chart-bar" x="61" width="12" rx="1.5" :y="chart.points[0].y" :height="100 - chart.points[0].y"/>
                 </template>
               </svg>
               <span class="sr-only" aria-live="polite" aria-atomic="true">{{ tip ? `${tip.date}: ${tip.now}. ${tip.priorDate}: ${tip.then}.` : '' }}</span>
@@ -615,7 +616,7 @@ const partlySelected = computed(() => !allSelected.value && selected.value.lengt
             <div class="demo-category-list">
               <div v-for="c in categorySales" :key="c.name" class="field">
                 <label :for="`share-${c.name}`" class="flex items-center justify-between gap-2 font-normal">
-                  <span class="flex items-center gap-2"><Icon :name="categoryIcon[c.name]" class="muted"/> {{ c.name }}</span>
+                  <span class="flex items-center gap-2"><span class="demo-cat-icon"><Icon :name="categoryIcon[c.name]"/></span> {{ c.name }}</span>
                   <span class="tabular-nums"><span class="muted">{{ money(c.value) }}</span> <output :for="`share-${c.name}`" class="demo-share">{{ c.share }}%</output></span>
                 </label>
                 <progress :id="`share-${c.name}`" class="progress sm" :value="c.share" max="100"></progress>

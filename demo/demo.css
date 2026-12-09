@@ -5,24 +5,41 @@
 /* demo-only */
 /* the demo sets one typeface so it reads the same on every OS; the library leaves --font-sans to the app */
 @theme { --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif; }
+html { scroll-padding-top: 5rem; }
+.demo-no-transitions, .demo-no-transitions * { transition: none !important; }
 /* the sidebar toggle is a checkbox: below lg the sidebar is an overlay that is closed by default, from lg it is inline and open by default */
 @media (width < 64rem) { body:not(:has(#menu:checked)) #sidebar { display: none; } }
 @media (width >= 64rem) { body:has(#menu:checked) #sidebar { display: none; } }
 pre {
-  background: var(--color-muted);
+  background: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  padding: 1rem;
+  border-radius: min(var(--radius), 0.75rem);
+  padding: 0.875rem 1.125rem;
   font-size: 0.8rem;
+  line-height: 1.6;
   overflow-x: auto;
+  box-shadow: inset 0 1px 2px color-mix(in oklab, var(--color-shadow) 3%, transparent);
+  &:focus-visible {
+    border-color: var(--color-ring);
+    outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent);
+    outline-offset: 0;
+  }
+}
+:not(pre) > code {
+  padding: 0.125em 0.375em;
+  border-radius: 0.3rem;
+  background: var(--color-muted);
+  color: var(--color-foreground);
+  font-size: 0.875em;
+  font-weight: 500;
 }
 .panel {
   border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
+  border-radius: min(var(--radius), 0.75rem);
   padding: 1rem;
 }
 header .btn[aria-pressed="true"] {
-  background: color-mix(in oklab, var(--btn-accent) 15%, transparent);
+  background: color-mix(in oklab, var(--btn-accent) 12%, transparent);
 }
 
 /* The demo shell: sidebar, header and page frame. Demo-only classes are all
@@ -37,9 +54,9 @@ header .btn[aria-pressed="true"] {
     top: 0;
     z-index: 30;
     display: flex;
-    flex: 0 0 248px;
+    flex: 0 0 256px;
     flex-direction: column;
-    width: 248px;
+    width: 256px;
     height: 100dvh;
     border-inline-end: 1px solid var(--color-border);
     background: var(--color-card);
@@ -48,64 +65,140 @@ header .btn[aria-pressed="true"] {
   .demo-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 25px 24px;
+    gap: 11px;
+    padding: 18px 20px 14px;
     width: fit-content;
     font-weight: 700;
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     line-height: 1;
-    letter-spacing: -.04em;
-    .demo-brand-caption { display: block; white-space: nowrap; margin-top: 5px; font-size: .7rem; letter-spacing: .02em; font-weight: 500; color: var(--demo-chrome-fg, var(--color-muted-foreground)); }
-    &:focus-visible { outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent); outline-offset: -3px; }
+    letter-spacing: -.03em;
+    .demo-brand-caption { display: block; white-space: nowrap; margin-top: 4px; font-size: .7rem; letter-spacing: .01em; font-weight: 500; color: var(--demo-chrome-fg, var(--color-muted-foreground)); }
+    &:focus-visible { outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent); outline-offset: -3px; border-radius: 8px; }
   }
   .demo-mark {
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--color-primary) 11%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-primary) 20%, transparent);
     color: var(--color-primary);
-    svg { width: 32px; height: 32px; }
+    svg { width: 22px; height: 22px; }
+  }
+  .demo-sidebar-filter {
+    padding: 0 14px 12px;
+    .input {
+      width: 100%;
+      --input-h: 2rem;
+      --input-px: 0.625rem;
+      --input-bg: color-mix(in oklab, var(--demo-chrome-fg, var(--color-foreground)) 6%, var(--demo-chrome-bg, var(--color-card)));
+      --input-fg: var(--demo-chrome-fg, var(--color-foreground));
+      --input-border: color-mix(in oklab, var(--demo-chrome-fg, var(--color-foreground)) 20%, var(--demo-chrome-bg, var(--color-card)));
+      font-size: 0.8125rem;
+      box-shadow: none;
+      > svg { color: var(--demo-chrome-fg, var(--color-muted-foreground)); opacity: 0.8; }
+      input::placeholder { color: var(--demo-chrome-fg, var(--color-muted-foreground)); opacity: 0.85; }
+    }
+    .input input::-webkit-search-cancel-button { filter: grayscale(1); }
+  }
+  .demo-nav-empty {
+    padding: 12px;
+    font-size: 0.8125rem;
+    color: var(--demo-chrome-fg, var(--color-muted-foreground));
+    text-align: center;
   }
   .demo-navigation {
-    --nav-radius: min(var(--radius), 10px);
-    --nav-h: 2.5rem;
+    --nav-radius: min(var(--radius), 8px);
+    --nav-h: 2.125rem;
     --nav-active-bg: var(--color-secondary);
     --nav-active-fg: var(--color-secondary-foreground);
     flex: 1;
     padding: 0 14px 20px;
     overflow-y: auto;
-    details > summary { font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; margin-block: 14px 4px; }
-    details > a { margin-inline-start: 0; padding-inline-start: 14px; border-inline-start: 0; }
-    a[aria-current] { font-weight: 650; }
+    overscroll-behavior: contain;
+    details > summary { font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; margin-block: 12px 2px; min-height: 1.875rem; }
+    details > a { margin-inline-start: 0; padding-inline-start: 12px; border-inline-start: 0; }
+    a[aria-current] { font-weight: 600; }
     .badge { --badge-accent: var(--demo-chrome-fg, var(--color-foreground)); }
-    > a { margin-block: 3px; }
+    > a { margin-block: 2px; }
   }
   .demo-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 76px;
-    padding: 12px 32px;
+    min-height: 60px;
+    padding: 10px 32px;
     border-block-end: 1px solid var(--color-border);
-    background: var(--color-card);
-    .breadcrumb { font-size: .75rem; }
+    background: color-mix(in oklab, var(--demo-chrome-bg, var(--color-card)) 86%, transparent);
+    backdrop-filter: blur(12px);
+    .breadcrumb { font-size: .8125rem; }
   }
   .demo-menu-scrim { display: none; }
-  .demo-main { width: 100%; max-width: 1520px; margin-inline: auto; padding: 36px 32px; }
-  .demo-docs { margin-inline: auto; ul > li > a.link { display: inline-flex; align-items: center; min-height: 24px; } }
+  .demo-main { width: 100%; max-width: 1520px; margin-inline: auto; padding: 32px; }
+  .demo-docs {
+    margin-inline: auto;
+    h1 { letter-spacing: -0.025em; }
+    h2 { letter-spacing: -0.015em; }
+    ul > li > a.link { display: inline-flex; align-items: center; min-height: 24px; }
+  }
+  .demo-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-block: 8px 4px;
+  }
+  .demo-component-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 10px;
+  }
+  .demo-component-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: min(var(--radius), 10px);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--color-shadow) 4%, transparent);
+    transition: border-color var(--duration-fast), box-shadow var(--duration-fast), translate var(--duration-fast) ease-out;
+    > svg { flex: none; color: var(--color-muted-foreground); transition: color var(--duration-fast); }
+    @media (hover: hover) {
+      &:hover {
+        border-color: color-mix(in oklab, var(--color-primary) 55%, var(--color-border));
+        box-shadow: 0 4px 12px -4px color-mix(in oklab, var(--color-shadow) 12%, transparent);
+        > svg { color: var(--color-primary); }
+      }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      &:hover { translate: 0 -1px; }
+    }
+    &:focus-visible {
+      border-color: var(--color-ring);
+      outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent);
+      outline-offset: 0;
+    }
+  }
   @media (width < 80rem) {
-    .demo-main { padding: 28px 24px; }
+    .demo-main { padding: 26px 24px; }
   }
   @media (width < 64rem) {
-    .demo-sidebar { position: fixed; inset: 0 auto 0 0; box-shadow: 20px 0 50px color-mix(in oklab, var(--color-foreground) 10%, transparent); }
-    body:has(#menu:checked) .demo-menu-scrim { display: block; position: fixed; inset: 76px 0 0 248px; z-index: 25; background: color-mix(in oklab, var(--color-foreground) 25%, transparent); }
+    .demo-sidebar { position: fixed; inset: 0 auto 0 0; box-shadow: 24px 0 60px color-mix(in oklab, var(--color-shadow) 24%, transparent); }
+    body:has(#menu:checked) .demo-menu-scrim { display: block; position: fixed; inset: 60px 0 0 256px; z-index: 25; background: color-mix(in oklab, var(--color-shadow) 35%, transparent); backdrop-filter: blur(2px); }
     .demo-header { padding-inline: 24px; }
   }
   @media (width < 48rem) {
-    .demo-header { min-height: 66px; padding: 10px 16px; gap: 6px; .breadcrumb { display: none; } > div { gap: 8px; } }
-    .demo-main { padding: 24px 16px; }
-    body:has(#menu:checked) .demo-menu-scrim { inset-block-start: 66px; }
+    .demo-header { min-height: 56px; padding: 8px 16px; gap: 6px; .breadcrumb { display: none; } > div { gap: 8px; } }
+    .demo-main { padding: 20px 16px; }
+    body:has(#menu:checked) .demo-menu-scrim { inset-block-start: 56px; }
   }
   @media print {
     .demo-sidebar, .demo-header { display: none; }

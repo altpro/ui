@@ -2,7 +2,7 @@ import { test, expect } from './fixtures.js';
 import AxeBuilder from '@axe-core/playwright';
 import { presets, presetMigrations } from '../demo/presets.js';
 
-for (const preset of ['aurora', 'grove', 'atelier', 'claude', 'crms', 'sol']) {
+for (const preset of ['neon', 'aurora', 'grove', 'atelier', 'claude', 'crms', 'sol']) {
   for (const colorScheme of ['light', 'dark']) {
     test(`${preset} ${colorScheme}: accessible pages, hover and gradient contrast`, async ({ page }) => {
       test.setTimeout(90_000);

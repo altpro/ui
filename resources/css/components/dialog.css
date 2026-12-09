@@ -20,7 +20,9 @@
 @layer components {
   .dialog {
     --dialog-w: 32rem;
-    --dialog-shadow: 0 16px 48px -12px color-mix(in oklab, var(--color-shadow) 40%, transparent);
+    --dialog-shadow:
+      0 24px 56px -16px color-mix(in oklab, var(--color-shadow) 36%, transparent),
+      0 6px 16px -6px color-mix(in oklab, var(--color-shadow) 16%, transparent);
     --dialog-backdrop: var(--color-backdrop);
 
     /* Tailwind preflight zeroes dialog margins; auto is what centres it.
@@ -30,6 +32,7 @@
     max-width: calc(100% - 2 * var(--spacing-gap));
     max-height: calc(100% - 2 * var(--spacing-gap));
     overflow: auto;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
     box-shadow: var(--dialog-shadow);
     /* only Chromium transitions overlay; Firefox and WebKit close at once, without
@@ -99,6 +102,7 @@
 
     &:modal::backdrop {
       background: var(--dialog-backdrop);
+      backdrop-filter: blur(4px);
     }
 
     /* card.css sets display: flex, so the closed state must be restated */

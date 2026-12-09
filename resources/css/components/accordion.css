@@ -43,9 +43,15 @@
       cursor: pointer;
       user-select: none;
       list-style: none;
+      transition: color var(--duration-fast);
       &::-webkit-details-marker { display: none; }
 
-      &:hover { text-decoration: underline; }
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-primary);
+          &::after { border-color: var(--color-primary); }
+        }
+      }
       &:focus-visible {
         outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent);
         outline-offset: 0;
@@ -61,7 +67,7 @@
         border: solid var(--color-muted-foreground);
         border-width: 0 1.5px 1.5px 0;
         rotate: 45deg;
-        transition: rotate var(--accordion-duration) var(--ease-smooth);
+        transition: rotate var(--accordion-duration) var(--ease-smooth), border-color var(--duration-fast);
       }
     }
     details[open] > summary::after {

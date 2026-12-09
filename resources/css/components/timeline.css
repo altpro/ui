@@ -56,6 +56,9 @@
         margin-block-start: calc((var(--timeline-marker) - 0.625rem) / 2);
         border-radius: 50%;
         background: var(--timeline-dot);
+        box-shadow: 0 0 0 3px var(--color-card);
+        position: relative;
+        z-index: 1;
       }
       /* the line from this marker to the next */
       &:not(:last-child)::after {

@@ -66,7 +66,7 @@ export const icon = (name) =>
 
 // pages with a Vue component in resources/js/ get a JS badge
 const js = '<span class="badge outlined sm ms-auto">JS</span>';
-const components = [
+export const components = [
   ["accordion.html", "Accordion", "collapse"],
   ["alert.html", "Alert", "alert"],
   ["avatar.html", "Avatar", "user", js],
@@ -154,10 +154,33 @@ aside.className = "demo-sidebar";
 document.body.classList.add("demo-shell");
 aside.innerHTML = `
   <a class="demo-brand" href="${root}index.html">
-    <span class="demo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="5"/><path d="M16 1v6M16 25v6M1 16h6M25 16h6" stroke="currentColor" stroke-width="2"/></svg></span>
+    <span class="demo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="4.5"/><path d="M16 1v6M16 25v6M1 16h6M25 16h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
     <span>altpro/ui<span class="demo-brand-caption demo-sidebar-description">Tailwind v4 components</span></span>
   </a>
-  <nav class="nav demo-navigation" aria-label="Main">${nav}</nav>`;
+  <div class="demo-sidebar-filter">
+    <label class="input sm">${icon("search")}<input type="search" id="demo-nav-filter" placeholder="Filter menu…" aria-label="Filter navigation" autocomplete="off"></label>
+  </div>
+  <nav class="nav demo-navigation" aria-label="Main">${nav}<p class="demo-nav-empty" hidden>No matching pages</p></nav>`;
+
+const navEl = aside.querySelector("nav");
+const navEmpty = navEl.querySelector(".demo-nav-empty");
+const navFilter = aside.querySelector("#demo-nav-filter");
+const initialOpen = new Map([...navEl.querySelectorAll("details")].map((d) => [d, d.open]));
+navFilter.addEventListener("input", () => {
+  const q = navFilter.value.trim().toLowerCase();
+  let shown = 0;
+  for (const a of navEl.querySelectorAll("a")) {
+    const match = !q || a.textContent.toLowerCase().includes(q);
+    a.hidden = !match;
+    if (match) shown++;
+  }
+  for (const d of navEl.querySelectorAll("details")) {
+    const has = [...d.querySelectorAll("a")].some((a) => !a.hidden);
+    d.hidden = !has;
+    d.open = q ? has : initialOpen.get(d);
+  }
+  navEmpty.hidden = shown > 0;
+});
 
 // a page can put its own controls inside <header>; they keep their place before the scheme switcher and theme button
 const header = document.querySelector("header");
@@ -181,14 +204,19 @@ header.innerHTML = `
 document.querySelector("main").className = inApp ? "demo-main" : "demo-docs w-full max-w-5xl space-y-10 p-gap";
 
 const themeBtns = document.querySelectorAll("header [data-value]");
-const setTheme = (v) => {
+const setTheme = (v, animate = false) => {
+  if (!animate) {
+    html.classList.add("demo-no-transitions");
+    void html.offsetHeight;
+  }
   localStorage.theme = v;
   if (v) html.dataset.theme = v;
   else delete html.dataset.theme;
   themeBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.value === v));
+  if (!animate) requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove("demo-no-transitions")));
 };
 themeBtns.forEach((b) => (b.onclick = () => setTheme(b.dataset.value)));
-setTheme(localStorage.theme || "");
+setTheme(localStorage.theme || "", true);
 
 const presetStyle = document.createElement("style");
 presetStyle.textContent = presetStyles;
@@ -301,7 +329,9 @@ document.getElementById("theme-copy").onclick = async ({ currentTarget: b }) => 
   b.textContent = "Copied";
   setTimeout(() => (b.textContent = "Copy CSS"), 1500);
 };
-document.querySelector('[command="show-modal"][commandfor="theme"]').onclick = (event) => { event.preventDefault(); sync(); drawer.showModal(); };
+document.querySelectorAll('[command="show-modal"][commandfor="theme"]').forEach((btn) => {
+  btn.onclick = (event) => { event.preventDefault(); sync(); drawer.showModal(); };
+});
 drawer.querySelector('[command="close"]').onclick = (event) => { event.preventDefault(); drawer.close(); };
 const menuToggle = document.getElementById('menu');
 const scrim = document.createElement('button');
@@ -311,5 +341,7 @@ document.body.append(scrim);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuToggle.checked && matchMedia('(width < 64rem)').matches) { menuToggle.checked = false; menuToggle.focus(); }
 });
+
+document.querySelectorAll("main pre:not([tabindex])").forEach((el) => el.setAttribute("tabindex", "0"));
 
 sync();
