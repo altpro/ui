@@ -1,6 +1,17 @@
 # Changelog
 
-Apps pin `altpro/ui:^0.6` (npm `github:altpro/ui#v0.6.7`). On 0.x a breaking change bumps the minor version (0.6 to 0.7), which `^0.6` already stops at, so apps take it only when someone raises the constraint. Each release lists its breaking changes first, under **Breaking**, with what to change in the app.
+Apps pin `altpro/ui:^0.6` (npm `github:altpro/ui#v0.6.8`). On 0.x a breaking change bumps the minor version (0.6 to 0.7), which `^0.6` already stops at, so apps take it only when someone raises the constraint. Each release lists its breaking changes first, under **Breaking**, with what to change in the app.
+
+## 0.6.8 (9 December 2026)
+
+- Default palette and surface hierarchy (`theme.css`, `scheme.css`): light mode now separates the page ground (`--color-background`) from white cards (`--color-card`), dark mode moves to deeper obsidian-slate surfaces with quieter hairline borders, semantic hues are rebalanced in OKLCH while holding WCAG 2.2 AA contrast in both schemes, and `:root` sets font smoothing and a subtle primary-tinted `::selection`.
+- Component polish across `resources/css/components/`: layered card/overlay shadows, modal backdrop blur, `overscroll-behavior: contain` on scrollable overlays (`.dialog`, `.dropdown`, `.combobox`, `<select>` pickers), frosted sticky `.save-bar`, tactile `.btn` press scale (`0.96`, excluded inside `.join` and disabled/loading states, gated behind `prefers-reduced-motion: no-preference`), `@media (hover: hover)` guards, 1px inset rings on `.badge.soft`, card-mixed `.alert` tints, refined hover/focus polish on inputs, checks, tiles, ranges, tabs, tables, accordions, steps, timelines, links, and nav items.
+- `.toaster`: hover and focus now pause only `toast-life` (`animation-play-state: running, paused`), so a toast appearing under the pointer still finishes sliding in instead of freezing mid-entry.
+- Demo site & Forma sample app: sticky frosted header, live sidebar menu filter, transition-free scheme switching, new **Neon** theme preset, interactive specimen landing page (`index.html`), upgraded token showcase (`theme.html`), and refined Forma dashboard charts, trend pills, studio-lit product stages, and channel tiles.
+
+### Breaking
+
+- None.
 
 ## 0.6.7 (5 December 2026)
 
