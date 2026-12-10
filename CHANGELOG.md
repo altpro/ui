@@ -1,6 +1,17 @@
 # Changelog
 
-Apps pin `altpro/ui:^0.6` (npm `github:altpro/ui#v0.6.8`). On 0.x a breaking change bumps the minor version (0.6 to 0.7), which `^0.6` already stops at, so apps take it only when someone raises the constraint. Each release lists its breaking changes first, under **Breaking**, with what to change in the app.
+Apps pin `altpro/ui:^0.6` (npm `github:altpro/ui#v0.6.9`). On 0.x a breaking change bumps the minor version (0.6 to 0.7), which `^0.6` already stops at, so apps take it only when someone raises the constraint. Each release lists its breaking changes first, under **Breaking**, with what to change in the app.
+
+## 0.6.9 (10 December 2026)
+
+- `Combobox`: a closed one draws no rows. It drew every option as a hidden row from mount, so a field with 1,818 options put 1,818 rows in the page. The rows now exist from opening until the panel has faded out.
+- `Combobox`: a local list with a search box draws its first 100 matches, with "Showing 100 of 1,818. Type to narrow." under them; typing narrows it. A selected value past the first 100 is listed first, so opening still lands on it. `src` results and a list with no search box are drawn in full, as before.
+- `Combobox`: the search box takes focus without scrolling the page. Chrome's scroll on focus could move the page a viewport away from the trigger and its panel.
+- `DataFilters`: a `multiple` filter passes its `options` array itself to the combobox, not a copy on every render.
+
+### Breaking
+
+- None.
 
 ## 0.6.8 (9 December 2026)
 
