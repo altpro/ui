@@ -33,6 +33,13 @@
   </section>
 
   <section class="space-y-3">
+    <h2 class="text-xl font-semibold">Thousands of options</h2>
+    <p class="text-sm muted">A closed combobox draws no rows, and an open one draws the first 100 matches of a local list, with the count under them; typing narrows it. A value past the first 100 is listed first, so opening still lands on it. For records that keep growing, search the server with <code>src</code>.</p>
+    <div id="thousands"></div>
+<pre>&lt;Combobox v-model="brandId" name="brand_id" label="Brand" :options="brands" /&gt;</pre>
+  </section>
+
+  <section class="space-y-3">
     <h2 class="text-xl font-semibold">Several</h2>
     <p class="text-sm muted"><code>multiple</code>: the same list, with a checkmark on each pick. The trigger keeps focus; Enter, Space or a click toggles one and the panel stays open. The trigger lists the picks and, from two, a count. The clear button sits inside its end, after the chevron. <code>max</code> disables the rest once that many are picked; say so in a hint.</p>
     <div id="multiple"></div>

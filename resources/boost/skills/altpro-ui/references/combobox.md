@@ -29,7 +29,7 @@ const form = useForm({ customer_id: props.order.customer.id });
 |------|-|
 | `label` | Required. The trigger's and the list's accessible name. Not shown: put the visible label outside. |
 | `placeholder` | Muted text on the trigger with nothing selected, such as "All" on a filter. Not a label: the `label` prop still names it. |
-| `options` | `[{ value, label }]`. With `src`, only the labels of the selected values, so "Acme Ltd" (not 42) shows before any search. |
+| `options` | `[{ value, label }]`. With `src`, only the labels of the selected values, so "Acme Ltd" (not 42) shows before any search. A long list is fine: no rows are drawn while it is closed, and with a search box the panel draws the first 100 matches and says "Showing 100 of 1,818. Type to narrow."; a selected value past those is listed first. Pass the same array each render, not a fresh copy. For records that keep growing, use `src`. |
 | `v-model` | The value, or `null`. With `multiple`, an array. Without v-model (Inertia's `<Form>`), pass `model-value` as the starting value. |
 | `name` / `form` | Field name, and the id of a form elsewhere on the page. |
 | `multiple` | Pick several. The panel stays open while picking; the trigger lists them, with a count from two. A clear button sits inside the end of the trigger, after the chevron. |

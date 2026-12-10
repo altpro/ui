@@ -6,7 +6,7 @@
 <script setup lang="ts" generic="TRow extends object">
 import { ref, useId } from "vue";
 import Combobox from "./Combobox.vue";
-import { datePresets, filterIsSet, type DataListSortOption, type DataTableFilter } from "./dataTable";
+import { datePresets, filterIsSet, type DataListSortOption, type DataTableFilter, type DataTableFilterOption } from "./dataTable";
 
 const props = defineProps<{
   filters: ReadonlyArray<DataTableFilter<TRow>>;
@@ -89,7 +89,7 @@ const leaveEnd = (key: string, end: 0 | 1, input: HTMLInputElement) => {
     </fieldset>
     <div v-else class="field">
       <label>{{ filter.label }}</label>
-      <Combobox multiple :label="filter.label" placeholder="All" :options="[...(filter.options ?? [])]" :model-value="valuesOf(filter.key)" :autofocus="first(index)" @update:model-value="set(filter.key, $event)" />
+      <Combobox multiple :label="filter.label" placeholder="All" :options="(filter.options ?? []) as DataTableFilterOption[]" :model-value="valuesOf(filter.key)" :autofocus="first(index)" @update:model-value="set(filter.key, $event)" />
     </div>
   </template>
 

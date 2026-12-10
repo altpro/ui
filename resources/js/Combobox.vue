@@ -49,26 +49,41 @@ const keys = computed(() => [model.value ?? []].flat().filter((v) => v != null &
 const labels = reactive(new Map());
 watch(() => props.options, (list) => list.forEach((o) => labels.set(String(o.value), o)), { immediate: true });
 const selected = computed(() => keys.value.map((k) => labels.get(k) ?? { value: k, label: k }));
-const has = (o) => keys.value.includes(String(o.value));
+const keySet = computed(() => new Set(keys.value));
+const has = (o) => keySet.value.has(String(o.value));
 const full = computed(() => props.multiple && keys.value.length >= props.max);
 const capped = (o) => full.value && !has(o);
 
-const open = ref(false), q = ref(""), active = ref(-1), pinned = ref([]);
+// `drawn` holds the rows in the page: from opening until the panel has faded out, so a closed one costs nothing
+const open = ref(false), drawn = ref(false), q = ref(""), active = ref(-1), pinned = ref([]);
 const remote = ref([]), loading = ref(false), creating = ref(false), error = ref("");
+const matches = computed(() => {
+  if (props.src) return remote.value;
+  const term = q.value.trim().toLowerCase();
+  return term ? props.options.filter((o) => o.label.toLowerCase().includes(term)) : props.options;
+});
+// a long local list draws its first rows only and the search box narrows it; `src` limits on the server, and
+// without a search box there is nothing to narrow with
+const LIMIT = 100;
+const cut = computed(() => search.value && !props.src && matches.value.length > LIMIT);
 const list = computed(() => {
-  const found = props.src ? remote.value : props.options.filter((o) => o.label.toLowerCase().includes(q.value.trim().toLowerCase()));
-  if (!props.multiple || q.value) return found;
-  // nothing typed: what was selected on opening but is not in the results or options comes first, so it can
-  // be unticked; it stays while the panel is open, so a row does not vanish from under the pointer
+  const found = cut.value ? matches.value.slice(0, LIMIT) : matches.value;
+  if (q.value) return found;
+  // nothing typed: what is selected but past the limit comes first, so opening still lands on it
+  if (!props.multiple) return cut.value ? [...matches.value.slice(LIMIT).filter(has), ...found] : found;
+  // and with several, what was selected on opening but is not in the rows, results or options comes first, so it
+  // can be unticked; it stays while the panel is open, so a row does not vanish from under the pointer
   const shown = new Set(found.map((o) => String(o.value)));
   return [...pinned.value.filter((o) => !shown.has(String(o.value))), ...found];
 });
 const canCreate = computed(() => {
   const label = q.value.trim().toLowerCase();
-  return !!props.create && !!label && !loading.value && !list.value.some((o) => o.label.toLowerCase() === label);
+  return !!props.create && !!label && !loading.value && !matches.value.some((o) => o.label.toLowerCase() === label);
 });
 const count = computed(() => list.value.length + (canCreate.value ? 1 : 0));
-const status = computed(() => error.value || (creating.value ? "Adding…" : loading.value ? "Searching…" : search.value && !count.value ? "No results" : ""));
+const number = (n) => n.toLocaleString();
+const status = computed(() => error.value || (creating.value ? "Adding…" : loading.value ? "Searching…" : search.value && !count.value ? "No results"
+  : cut.value ? `Showing ${number(LIMIT)} of ${number(matches.value.length)}. Type to narrow.` : ""));
 const optionId = (i) => `${id}-${i}`;
 const activeId = computed(() => (open.value && active.value >= 0 && active.value < count.value ? optionId(active.value) : null));
 
@@ -190,6 +205,7 @@ const pick = (i) => (i === list.value.length ? add() : list.value[i] && choose(l
 // toggle runs after, when the search box can take focus
 function beforetoggle(e) {
   open.value = e.newState === "open";
+  if (open.value) drawn.value = true;
   pinned.value = open.value ? selected.value : [];
   clearTimeout(timer);
   seq++;
@@ -197,7 +213,13 @@ function beforetoggle(e) {
   active.value = open.value && list.value.length ? Math.max(0, list.value.findIndex(has)) : -1;
   if (open.value && props.src) find(0);
 }
-const toggle = (e) => e.newState === "open" && search.value && input.value.focus();
+function toggle(e) {
+  // preventScroll: the panel is anchored beside a trigger already in view, and Chrome's scroll on focus can
+  // place a panel that has just flipped above its trigger wrongly and scroll the page away from both
+  if (e.newState === "open") return search.value && input.value.focus({ preventScroll: true });
+  // closed, but still fading out: the rows go when that ends, unless it opened again meanwhile
+  Promise.allSettled((pop.value?.getAnimations() ?? []).map((a) => a.finished)).then(() => (drawn.value = open.value));
+}
 
 // select-only: type-ahead jumps to the first label starting with what was typed in the last half second
 let typed = "", typedAt = 0;
@@ -255,8 +277,8 @@ watch(activeId, (v) => v && nextTick(() => document.getElementById(v)?.scrollInt
       <input v-if="search" ref="input" v-model="q" class="input" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="true" :aria-label="`Search ${label}`" :aria-controls="`${id}-list`" :aria-activedescendant="activeId" @keydown="keydown">
       <!-- tabindex: Firefox would put the scrolling list in the tab order -->
       <ul :id="`${id}-list`" role="listbox" tabindex="-1" :aria-label="label" :aria-multiselectable="multiple || null">
-        <li v-for="(o, i) in list" :id="optionId(i)" :key="o.value" role="option" :aria-selected="has(o)" :aria-disabled="capped(o) || null" :data-active="i === active || null" @mousedown.prevent @pointermove="active = i" @click="pick(i)">{{ o.label }}</li>
-        <li v-if="canCreate" :id="optionId(list.length)" role="option" aria-selected="false" :aria-disabled="full || null" :data-active="active === list.length || null" @mousedown.prevent @pointermove="active = list.length" @click="pick(list.length)">Add “{{ q.trim() }}”</li>
+        <li v-for="(o, i) in drawn ? list : []" :id="optionId(i)" :key="o.value" role="option" :aria-selected="has(o)" :aria-disabled="capped(o) || null" :data-active="i === active || null" @mousedown.prevent @pointermove="active = i" @click="pick(i)">{{ o.label }}</li>
+        <li v-if="drawn && canCreate" :id="optionId(list.length)" role="option" aria-selected="false" :aria-disabled="full || null" :data-active="active === list.length || null" @mousedown.prevent @pointermove="active = list.length" @click="pick(list.length)">Add “{{ q.trim() }}”</li>
       </ul>
       <p v-if="search" role="status">{{ status }}</p>
     </div>

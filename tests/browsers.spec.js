@@ -1102,6 +1102,49 @@ test("combobox: a long list searches, and the search box drives the listbox", as
   await expect(search).toBeHidden();
 });
 
+test("combobox: thousands of options draw no rows while closed and the first 100 while open", async ({ page }) => {
+  await page.goto("/combobox.html");
+  const box = combobox(page, "thousands"), trigger = box.getByRole("combobox", { name: "Brand", exact: true }), rows = box.locator("li[role=option]");
+  await expect(trigger).toHaveText("Brand 1500");
+  await expect(rows).toHaveCount(0);
+  expect(await submitted(box)).toEqual(["1500"]);
+
+  // the value is past the first 100: it comes first, as the active row
+  await trigger.click();
+  const search = box.getByRole("combobox", { name: "Search Brand" });
+  await expect(search).toBeFocused();
+  await expect(rows).toHaveCount(101);
+  await expect(rows.first()).toHaveText("Brand 1500");
+  await expect(rows.first()).toHaveAttribute("aria-selected", "true");
+  await expect.poll(() => activeOption(search)).toBe("Brand 1500");
+  await expect(box.getByRole("status")).toHaveText(/^Showing 100 of 1,818\. Type to narrow\.$/);
+
+  // typing narrows what is drawn; under the limit the line goes, and Enter picks the first match
+  await page.keyboard.type("brand 1");
+  await expect(rows).toHaveCount(100);
+  await expect(box.getByRole("status")).toHaveText(/^Showing 100 of 819\./);
+  await page.keyboard.type("777");
+  await expect(rows).toHaveText(["Brand 1777"]);
+  await expect(box.getByRole("status")).toHaveText("");
+  await page.keyboard.press("Enter");
+  await expect(trigger).toHaveText("Brand 1777");
+  expect(await submitted(box)).toEqual(["1777"]);
+  // closed again, the rows go once the panel has faded out
+  await expect(rows).toHaveCount(0);
+
+  // several: what was picked on opening stays at the top, one of them from past the limit, and can be unticked
+  const many = combobox(page, "thousands", 1), manyRows = many.locator("li[role=option]");
+  await expect(manyRows).toHaveCount(0);
+  await many.getByRole("combobox", { name: "Brands", exact: true }).click();
+  await expect(manyRows).toHaveCount(101);
+  await expect(manyRows.first()).toHaveText("Brand 1700");
+  await manyRows.first().click();
+  await expect(manyRows.first()).toHaveAttribute("aria-selected", "false");
+  expect(await submitted(many)).toEqual(["3"]);
+  await page.keyboard.press("Escape");
+  await expect(manyRows).toHaveCount(0);
+});
+
 test("combobox: multiple with search toggles options and stays open", async ({ page }) => {
   await page.goto("/combobox.html");
   const box = combobox(page, "multiple-search"), trigger = box.getByRole("combobox", { name: "Tags", exact: true });

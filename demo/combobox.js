@@ -43,6 +43,14 @@ const tags = list("Laravel", "Vue", "Tailwind", "Inertia", "PHP", "JavaScript", 
   ));
 }
 {
+  const brands = Array.from({ length: 1818 }, (_, i) => ({ value: i + 1, label: `Brand ${String(i + 1).padStart(4, "0")}` }));
+  const brand = ref(1500), several = ref([3, 1700]);
+  mount("#thousands", () => row(
+    field("Brand", brand, { name: "brand_id", options: brands }, "1,818 options."),
+    field("Brands", several, { name: "brands", options: brands, multiple: true }),
+  ));
+}
+{
   const picked = ref([2]), days = ref([]);
   mount("#multiple", () => row(
     field("Sizes", picked, { name: "sizes", options: sizes, multiple: true }),
